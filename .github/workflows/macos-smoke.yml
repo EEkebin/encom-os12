@@ -1,0 +1,16 @@
+name: macOS console test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: command -v tmux || brew install tmux
+      - run: python -m pip install .
+      - run: python tests/smoke_posix.py

@@ -4,10 +4,13 @@ import glob
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 
 def console_name():
+    if sys.platform != "linux":
+        return None
     name = os.ttyname(0) if os.isatty(0) else ""
     return Path(name).name if re.fullmatch(r"/dev/tty[1-9][0-9]*", name) else None
 

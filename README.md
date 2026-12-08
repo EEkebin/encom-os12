@@ -1,10 +1,33 @@
 # ENCOM OS-12
 
-A Linux text console inspired by the touch terminal in *TRON: Legacy*. The framed window holds your interactive shell on its own pseudoterminal. The sidebar shows live host data, a local file index and an excerpt of the running terminal implementation. The keyboard below the shell accepts taps and mouse clicks.
+A text console for Windows, macOS and Linux inspired by the touch terminal in *TRON: Legacy*. Its framed window runs PowerShell on Windows or your interactive shell on macOS and Linux. The sidebar shows live host data and a file index. The keyboard below the shell accepts taps and mouse clicks.
 
 ![ENCOM console running on Debian](docs/console.png)
 
-## Run from a checkout
+## Windows
+
+From a checkout in PowerShell, install the app in a virtual environment. Python 3.14 x64 has wheels for both Windows terminal dependencies.
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\encom-os12.exe
+```
+
+To host a shared **Windows** session, install psmux with `winget install -e --id marlocarlo.psmux`, reopen PowerShell and use `.\.venv\Scripts\encom-os12.exe --share`. This runs Windows processes using ConPTY. To open the **Ubuntu WSL** version from Windows Terminal, use `wsl -d Ubuntu -- encom-os12 --share` after installing the Debian package in that distro.
+
+## macOS
+
+From a checkout, use Homebrew Python and tmux:
+
+```sh
+brew install python tmux
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/encom-os12 --share
+```
+
+## Linux
 
 On Arch, install the runtime packages with `sudo pacman -S --needed python python-pyte python-evdev tmux`. On Debian or Ubuntu, use `sudo apt install python3 python3-pyte python3-evdev tmux`.
 
@@ -31,27 +54,29 @@ Replace the event path with your device. Rotation accepts 0, 90, 180 and 270 deg
 
 ## Share the same screen over SSH
 
-On the host, log in as the account you use over SSH. Start the shared console **on the physical VT** to enable direct touch there:
+On the host, use the same account that you will log into over SSH. Start the installed launcher with `--share`. For direct Linux touchscreen input, do this on the physical VT.
 
 ```sh
-./encom-os12 --share
+encom-os12 --share
 ```
 
-This creates or rejoins the `os12` session on a dedicated tmux socket named `encom`. Every attached client sees the same shell, output, active panel and typed command. The machine needs a reachable SSH server. On Debian or Ubuntu the package is `openssh-server` and the systemd unit is `ssh`. On Arch the package is `openssh` and the unit is `sshd`.
+Every client sees the same shell, output and open panel. The host needs a reachable SSH server and the ENCOM launcher on the SSH account's PATH. For a virtual environment install, add its `bin` directory (macOS) or `Scripts` directory (Windows) to that account's PATH, or give SSH the full launcher path. macOS provides SSH through Remote Login. Windows provides the OpenSSH Server optional feature. On Debian and Ubuntu the server package is `openssh-server`. On Arch it is `openssh`.
 
-In Windows Terminal, PowerShell or a Linux terminal with OpenSSH installed, replace `user@host` with the same Linux account and the host's name or IP:
+From Windows, macOS or Linux, use the host's SSH account and address:
 
 ```sh
-ssh -t user@host tmux -L encom attach -f ignore-size -t os12
+ssh -t user@host encom-os12 --attach
 ```
 
 For a view-only client:
 
 ```sh
-ssh -t user@host tmux -L encom attach -r -t os12
+ssh -t user@host encom-os12 --attach --view-only
 ```
 
-The laptop can disconnect and rejoin while the shell continues. To detach, press Ctrl+B, release, then press D. Typing `exit` at the ENCOM shell ends the session for everyone. The host sets the shared terminal size. A smaller laptop window shows a cropped viewport. View-only applies to that attachment; anyone who can log in as the same Unix user already has that account's permissions.
+If ENCOM is installed on your laptop too, `encom-os12 --connect user@host` wraps the same SSH command. Add `--view-only` to observe. SSH aliases in your client config work here. For another machine to reach WSL directly, its SSH server and listening port must be reachable from that machine.
+
+To detach, press Ctrl+B, release, then press D. You can reconnect while the shell continues. Typing `exit` at the ENCOM shell ends the session for everyone. A smaller laptop window may show a cropped viewport. View-only applies to that attachment. Anyone logged in as the host account already has its permissions.
 
 ## Install a local package
 
@@ -59,7 +84,7 @@ The laptop can disconnect and rejoin while the shell continues. To detach, press
 
 ```sh
 make deb
-sudo apt install ./dist/encom-os12_0.1.0_all.deb
+sudo apt install ./dist/encom-os12_0.2.0_all.deb
 ```
 
 **Arch** — install `base-devel`, then run the following as your normal user:
@@ -71,6 +96,8 @@ makepkg -si
 After either install, run `encom-os12` or `encom-os12 --share` from any directory. To distribute updates later, publish the Debian package in a signed APT repository or the Arch package in a pacman repository. For the AUR, publish a downloadable tagged source archive, change the local-checkout PKGBUILD to build that archive under `$srcdir`, add its checksum and generate `.SRCINFO` with `makepkg --printsrcinfo`.
 
 ## Verification
+
+For an installed Linux or macOS build, `python3 tests/smoke_posix.py` launches two isolated terminals, runs shell arithmetic, checks read-only input and opens the file index. The native Windows build has also been exercised with two ConPTY clients and a live PowerShell process.
 
 The packaged launcher was exercised in Arch Linux, Debian 13 and Ubuntu 26.04 containers. Two SSH clients attached to the same session. The checks covered remote command execution visible on the host, a view-only attachment, file-index toggling, a terminal mouse click on an on-screen key, disconnect, reconnect and shell exit.
 

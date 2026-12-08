@@ -36,6 +36,7 @@ class Shell:
                 os.write(2, f"{error}\r\n".encode())
                 os._exit(126)
         self.pending = bytearray()
+        self.name = os.path.basename(os.environ.get("SHELL") or pwd.getpwuid(os.getuid()).pw_shell or "/bin/sh")
         self.screen.reply = self.send
         os.set_blocking(self.fd, False)
         # The film opens on a device listing. Show this host's real TTY entries.

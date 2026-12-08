@@ -1,9 +1,12 @@
 import unittest
 from unittest.mock import patch
 
-from evdev import AbsInfo, InputEvent, ecodes as c
+try:
+    from evdev import AbsInfo, InputEvent, ecodes as c
+except ImportError:
+    raise unittest.SkipTest("Linux evdev is unavailable")
 
-from touch import Touch
+from encom_console.touch import Touch
 
 
 def event(kind, code, value=0):
@@ -36,14 +39,14 @@ class TouchTest(unittest.TestCase):
         self.touch.decode(self.press)
         self.assertEqual(self.touch.decode(self.frame), (0, 0))
 
-    @patch("touch.Path.read_text", return_value="tty3")
+    @patch("encom_console.touch.Path.read_text", return_value="tty3")
     def test_tap_on_another_virtual_console_is_ignored(self, _):
         self.device.read.return_value = [self.press, self.frame]
         self.assertEqual(self.touch.taps(80, 25, "tty2", False), [])
 
-    @patch("touch.os.getpgrp", return_value=5)
-    @patch("touch.os.tcgetpgrp", return_value=5)
-    @patch("touch.Path.read_text", return_value="tty2")
+    @patch("encom_console.touch.os.getpgrp", return_value=5)
+    @patch("encom_console.touch.os.tcgetpgrp", return_value=5)
+    @patch("encom_console.touch.Path.read_text", return_value="tty2")
     def test_maximum_axes_map_to_last_visible_cell(self, *_):
         self.device.read.return_value = [
             self.press, event(c.EV_ABS,c.ABS_X,110), event(c.EV_ABS,c.ABS_Y,110), self.frame]

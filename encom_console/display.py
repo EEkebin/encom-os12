@@ -3,7 +3,8 @@
 import curses
 import math
 import os
-import pwd
+import getpass
+import platform
 import socket
 import time
 from pathlib import Path
@@ -53,8 +54,10 @@ class Display:
             curses.init_pair(2, curses.COLOR_BLACK, pale)
             curses.init_pair(3, faint, curses.COLOR_BLACK)
             self.color, self.highlight, self.dim = map(curses.color_pair, (1, 2, 3))
-        self.source = Path(__file__).with_name("terminal.py").read_text().splitlines()[13:]
-        self.user = pwd.getpwuid(os.getuid()).pw_name
+        self.source = Path(__file__).with_name("terminal.py").read_text(encoding="utf-8").splitlines()[13:]
+        self.user = getpass.getuser()
+        self.system = {"Darwin": "macOS"}.get(platform.system(), platform.system())
+        self.kernel = platform.release()
         self.host = socket.gethostname()
         self.path = Path.cwd()
         self.files = False
@@ -106,7 +109,7 @@ class Display:
             self.put(x, line, text[:width], style)
 
         mid = y + (end-y)*56//100
-        label(y, "ENCOM LINUX CONSOLE", self.color | curses.A_BOLD)
+        label(y, f"ENCOM {self.system.upper()} CONSOLE", self.color | curses.A_BOLD)
         label(y+1, "─"*width, self.dim)
         self.hits.append((x,y,x+width,y+2,"files"))
         if self.files:
@@ -127,13 +130,21 @@ class Display:
                 label(y+2+i, line, self.dim if not line.startswith("class") else self.color)
         label(mid, "PRESENTATION_DATA", self.color | curses.A_BOLD)
         label(mid+1, "─"*width, self.dim)
-        up = int(float(Path("/proc/uptime").read_text().split()[0]))
-        mem = dict(line.split(":",1) for line in Path("/proc/meminfo").read_text().splitlines())
-        metrics = [f"node     {self.host}", f"kernel   {os.uname().release}",
+        if self.system == "Linux":
+            up = int(float(Path("/proc/uptime").read_text().split()[0]))
+            mem = dict(line.split(":",1) for line in Path("/proc/meminfo").read_text().splitlines())
+            available = mem["MemAvailable"].strip()
+            activity = f"load     {os.getloadavg()[0]:.2f}"
+        else:
+            import psutil
+            up = int(time.time() - psutil.boot_time())
+            available = f"{psutil.virtual_memory().available//(1024*1024)} MiB"
+            activity = f"cpus     {os.cpu_count()}"
+        metrics = [f"node     {self.host}", f"kernel   {self.kernel}",
                    f"uptime   {up//3600:02}h {up//60%60:02}m",
-                   "", f"load     {os.getloadavg()[0]:.2f}",
-                   f"memory   {mem['MemAvailable'].strip()} free",
-                   f"cpus     {os.cpu_count()}", "", self.notice or "F2   FILE INDEX"]
+                   "", activity, f"memory   {available} free",
+                   f"cpus     {os.cpu_count()}" if self.system == "Linux" else platform.machine(),
+                   "", self.notice or "F2   FILE INDEX"]
         for i, line in enumerate(metrics[:max(0,end-mid-3)]):
             label(mid+2+i, line)
         label(end-1, "─"*width, self.dim)

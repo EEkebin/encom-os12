@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "encom-os12"
+version = "0.2.0"
+description = "A touch-friendly terminal with a real shell and shared SSH sessions"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+dependencies = [
+    "pyte>=0.8,<0.9",
+    "psutil>=5.9; sys_platform != 'linux'",
+    "windows-curses>=2.4; sys_platform == 'win32'",
+    "pywinpty>=2; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+touch = ["evdev>=1.6; sys_platform == 'linux'"]
+
+[project.scripts]
+encom-os12 = "encom_console.cli:main"
+
+[tool.setuptools]
+packages = ["encom_console"]
+
+[tool.setuptools.package-data]
+encom_console = ["tmux.conf"]

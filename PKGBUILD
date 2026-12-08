@@ -1,6 +1,6 @@
 # Local checkout build. Run makepkg from the project root.
 pkgname=encom-os12
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="ENCOM-inspired touchscreen terminal with a shared live shell"
 arch=('any')
