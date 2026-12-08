@@ -1,0 +1,11 @@
+Package: encom-os12
+Version: 0.1.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: EEkebin <EEkebin@users.noreply.github.com>
+Depends: python3 (>= 3.9), python3-pyte, python3-evdev, tmux (>= 3.2)
+Suggests: openssh-server
+Description: ENCOM-inspired touchscreen terminal for Linux
+ Run an interactive shell in a framed text console with a touch keyboard,
+ system information and session sharing over SSH.
