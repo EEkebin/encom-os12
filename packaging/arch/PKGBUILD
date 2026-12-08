@@ -1,0 +1,21 @@
+# Maintainer: EEkebin <EEkebin@users.noreply.github.com>
+pkgname=encom-os12
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="A touch-friendly terminal with a shared live shell"
+arch=('any')
+url="https://github.com/EEkebin/encom-os12"
+license=('MIT')
+depends=('python' 'python-pyte' 'python-evdev' 'tmux>=3.2')
+optdepends=('openssh: attach from another machine')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('6ab3340568e8b5407659c1a3b17525939744bccfb9a79d88c86a812e649aab64')
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+    python -m unittest discover -s tests -v
+}
+
+package() {
+    make -C "$srcdir/$pkgname-$pkgver" install DESTDIR="$pkgdir" PREFIX=/usr
+}

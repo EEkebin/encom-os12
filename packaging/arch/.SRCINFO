@@ -1,0 +1,16 @@
+pkgbase = encom-os12
+	pkgdesc = A touch-friendly terminal with a shared live shell
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/EEkebin/encom-os12
+	arch = any
+	license = MIT
+	depends = python
+	depends = python-pyte
+	depends = python-evdev
+	depends = tmux>=3.2
+	optdepends = openssh: attach from another machine
+	source = https://github.com/EEkebin/encom-os12/releases/download/v0.2.0/encom-os12-0.2.0.tar.gz
+	sha256sums = 6ab3340568e8b5407659c1a3b17525939744bccfb9a79d88c86a812e649aab64
+
+pkgname = encom-os12

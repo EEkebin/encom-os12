@@ -4,6 +4,42 @@ A text console for Windows, macOS and Linux inspired by the touch terminal in *T
 
 ![ENCOM console running on Debian](docs/console.png)
 
+## Install from a package repository
+
+Version 0.2.0 is a public preview. The project hosts signed APT and pacman repositories. Physical touchscreen calibration still needs testing on hardware. Windows and macOS users can install the Python wheel from the [release downloads](https://github.com/EEkebin/encom-os12/releases/tag/v0.2.0) in a virtual environment.
+
+**Debian, Ubuntu and Arch:** download the public signing key and check its SHA-256 digest. Continue when the result is `OK`.
+
+```sh
+curl -fsSLo encom-os12-keyring.gpg https://eekebin.github.io/encom-os12/encom-os12-keyring.gpg
+echo 'b9055736c9927122cfa6ce46d9a6a6c2cda1e291fb103c05c5e546c4085e0004  encom-os12-keyring.gpg' | sha256sum -c -
+```
+
+**Debian and Ubuntu** — register the repository and install the package:
+
+```sh
+sudo install -Dm644 encom-os12-keyring.gpg /etc/apt/keyrings/encom-os12.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/encom-os12.gpg] https://eekebin.github.io/encom-os12/apt/ ./' | sudo tee /etc/apt/sources.list.d/encom-os12.list
+sudo apt update && sudo apt install encom-os12
+```
+
+**Arch Linux** — import and locally trust the project signing key:
+
+```sh
+sudo pacman-key --add encom-os12-keyring.gpg
+sudo pacman-key --lsign-key 43B1D21247CF6434E255DDA878875625A03647BC
+```
+
+Append this entry once to `/etc/pacman.conf`:
+
+```ini
+[encom-os12]
+SigLevel = PackageRequired DatabaseRequired TrustedOnly
+Server = https://eekebin.github.io/encom-os12/arch
+```
+
+Run `sudo pacman -Syu encom-os12`. Launch with `encom-os12` or `encom-os12 --share`. Future package versions are picked up during normal system updates.
+
 ## Windows
 
 From a checkout in PowerShell, install the app in a virtual environment. Python 3.14 x64 has wheels for both Windows terminal dependencies.
@@ -93,7 +129,7 @@ sudo apt install ./dist/encom-os12_0.2.0_all.deb
 makepkg -si
 ```
 
-After either install, run `encom-os12` or `encom-os12 --share` from any directory. To distribute updates later, publish the Debian package in a signed APT repository or the Arch package in a pacman repository. For the AUR, publish a downloadable tagged source archive, change the local-checkout PKGBUILD to build that archive under `$srcdir`, add its checksum and generate `.SRCINFO` with `makepkg --printsrcinfo`.
+After either install, run `encom-os12` or `encom-os12 --share` from any directory. The [Arch release recipe](packaging/arch/PKGBUILD) builds from the checksummed source archive.
 
 ## Verification
 
