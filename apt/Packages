@@ -1,0 +1,18 @@
+Package: encom-os12
+Architecture: all
+Version: 0.2.0
+Priority: optional
+Section: utils
+Maintainer: EEkebin <EEkebin@users.noreply.github.com>
+Depends: python3 (>= 3.9), python3-pyte, python3-evdev, tmux (>= 3.2)
+Suggests: openssh-server
+Filename: pool/encom-os12_0.2.0_all.deb
+Size: 135212
+MD5sum: 963e6726955b1cf08010224da197988a
+SHA1: eee9f17b0bdcfd56aae4a45f44d619cef3d9ebae
+SHA256: 61d9dc9a8cdc87a5f166acff34bec57bb39d7a1468f4ddefcfcd8a773ec04159
+SHA512: c5f88dce61e3471dd7139bdfb2b3fb71d63c465bfbbbeafead69b479720b5568cb1946511d44f13ed63227710ed6beb4b8c35e83eec1a6adf337ce43e074f9d5
+Description: ENCOM-inspired touchscreen terminal for Linux
+ Run an interactive shell in a framed text console with a touch keyboard,
+ system information and session sharing over SSH.
+

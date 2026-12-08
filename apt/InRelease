@@ -1,0 +1,33 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: all
+Date: Tue, 08 Dec 2026 05:32:48 +0000
+Label: ENCOM-OS12
+Origin: EEkebin
+MD5Sum:
+ 46514da254ed1b48d4e079153fbb0234              772 Packages
+ dd2aa39b4ba6fd7d53ca829c75f137bc              554 Packages.gz
+SHA1:
+ ccd29796bde9173a83f29aaf47eb47355c4e75d0              772 Packages
+ 3aa4f920bb8ccb9f3bf434c58c45aa9721ee37fa              554 Packages.gz
+SHA256:
+ 5aaca1f785ff4f72e074cee10bb9973a773940a497c172983972a79ea037f014              772 Packages
+ f8b2e3a9a9f1c2bf2b36e462c8ce73fd8b244db49406dd98e89c86fa8857a9b1              554 Packages.gz
+SHA512:
+ 680b46ef2fc4d782f3683cf00c0a312912a42e2117989d4c6db006bb3c9052d950386500e3ceaf6d47c25c06d3690fcff0301ea306ad6403489b8fd4a8ed7d20              772 Packages
+ c50ef6ef6c741e646a0b8959b5cfb5a53bc0e625cdf9cf918251649716690a0216948e582b25ff9f577b9cca81b4c0a743781d1e5e0f7322f096a154d9b5c599              554 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCgAdFiEEQ7HSEkfPZDTiVd2oeIdWJaA2R7wFAmsXloYACgkQeIdWJaA2
+R7xz2gv+Ps+oGK7O6nqY7DYTxmc2JOdMSy7XbyeOPwZqlswfrAbDfMomjgoNHLSV
+lwlP+2OZQ+EyijuWGnz4yWr1UtPkHULuvH6gwbtAUaO6jbSm4XgXOU1az4Bex4WK
+Mn1cAw2+BU7ilKjepKDbRhRegZK6KdvfMXHoQsT1upIbpK78dSxITMSA+7Y2LNIW
+QgYH1HshqlBC78xii228dL0vE5x/XC3HcA73hDJJtQFsiwYxZZeZhSF8YKvZWsiU
+LMHkjzDCdtw0DrSMjBlndw4J905n/0M9TIGhp6pvW4ouIV6yvAfF4nMdeen9aWdl
+EAzAzoEjgjSPgnFUXZt3c6vDLVSv6sjnd1Xp88cb76OG5pIgaBdJnE3gckBliTls
+Ps6iGCpb3x+iCIGQMSHJGEEgXxwsz+5yF4FI9KlsdHDsh+S1cvidhg6UmvNHx7kL
+opf1scgD+W7vnnppLUQjbBWq2sC7mjCNdwy6aDSPvevXm2qfnDVGPE2cKUWiZhsk
+LwNygLt+
+=W8TB
+-----END PGP SIGNATURE-----
