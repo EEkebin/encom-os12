@@ -6,6 +6,8 @@ from pathlib import Path
 import pyte
 from winpty import PtyProcess
 
+from .screen import ShellScreen
+
 
 class Shell:
     def __init__(self, rows, cols):
@@ -14,8 +16,7 @@ class Shell:
         argv = [executable] if self.name.lower() == "cmd" else [executable, "-NoLogo"]
         self.process = PtyProcess.spawn(argv, dimensions=(rows, cols))
         self.fd = self.process.fileno()
-        self.screen = pyte.Screen(cols, rows)
-        self.screen.write_process_input = self.send
+        self.screen = ShellScreen(cols, rows, self.send)
         self.stream = pyte.Stream(self.screen)
 
     def resize(self, rows, cols):

@@ -148,6 +148,9 @@ def main():
         return
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         p.exit(2,"ENCOM needs an interactive terminal. For SSH, use ssh -t.\n")
+    if (os.name == "nt" or os.environ.get("SSH_TTY")) and os.environ.get("TERM", "") in ("", "dumb"):
+        # OpenSSH for Windows can allocate a VT-capable console without naming it.
+        os.environ["TERM"] = "xterm-256color"
     if args.connect:
         ssh = shutil.which("ssh")
         if not ssh:

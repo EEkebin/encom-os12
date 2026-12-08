@@ -11,19 +11,16 @@ from pathlib import Path
 
 import pyte
 
+from .screen import ShellScreen
+
 
 def winsize(fd, rows, columns):
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, columns, 0, 0))
 
 
-class ShellScreen(pyte.Screen):
-    def write_process_input(self, data):
-        self.reply(data)
-
-
 class Shell:
     def __init__(self, rows, cols):
-        self.screen = ShellScreen(cols, rows)
+        self.screen = ShellScreen(cols, rows, self.send)
         self.stream = pyte.ByteStream(self.screen)
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
@@ -37,7 +34,6 @@ class Shell:
                 os._exit(126)
         self.pending = bytearray()
         self.name = os.path.basename(os.environ.get("SHELL") or pwd.getpwuid(os.getuid()).pw_shell or "/bin/sh")
-        self.screen.reply = self.send
         os.set_blocking(self.fd, False)
         # The film opens on a device listing. Show this host's real TTY entries.
         devices = sorted(Path("/sys/class/tty").glob("tty[0-9]*"),

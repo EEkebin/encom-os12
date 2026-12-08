@@ -97,7 +97,7 @@ After either install, run `encom-os12` or `encom-os12 --share` from any director
 
 ## Verification
 
-For an installed Linux or macOS build, `python3 tests/smoke_posix.py` launches two isolated terminals, runs shell arithmetic, checks read-only input and opens the file index. The native Windows build has also been exercised with two ConPTY clients and a live PowerShell process.
+For an installed Linux or macOS build, `python3 tests/smoke_posix.py` launches two isolated terminals, runs shell arithmetic, checks read-only input and opens the file index. This passed on a macOS runner and in Ubuntu WSL 2. The native Windows build also passed a two-client test using a live PowerShell process. Windows OpenSSH was exercised against a Linux-hosted console, and Windows Terminal's WSL entry route was tested using a Windows pseudoterminal.
 
 The packaged launcher was exercised in Arch Linux, Debian 13 and Ubuntu 26.04 containers. Two SSH clients attached to the same session. The checks covered remote command execution visible on the host, a view-only attachment, file-index toggling, a terminal mouse click on an on-screen key, disconnect, reconnect and shell exit.
 
